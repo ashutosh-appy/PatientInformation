@@ -10,7 +10,6 @@ import {
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../navigation/AppNavigator';
 import { Patient } from '../types/Patient';
-import { styles } from './styles';
 import { useGetPatientsQuery } from '../api/patientApt';
 
 type PatientListScreenNavigationProp = StackNavigationProp<
@@ -30,17 +29,16 @@ const PatientListScreen: React.FC<Props> = ({ navigation }) => {
     return <Text>Error loading patients</Text>;
   }
 
-  console.log('Patient data:', data);
   const renderItem = ({ item }: { item: Patient }) => (
     <TouchableOpacity>
-      <View style={styles.patientItem}>
-        <Text style={styles.patientName}>{`${item.fname} ${item.lname}`}</Text>
+      <View className="bg-white p-4 my-2 rounded-lg shadow-sm ">
+        <Text className="text-lg font-bold text-gray-800">{`${item.fname} ${item.lname}`}</Text>
       </View>
     </TouchableOpacity>
   );
 
   return (
-    <View style={styles.container}>
+    <View className="flex-1 px-4">
       <FlatList data={data} renderItem={renderItem} />
       <Button
         title="Go to Add Patient"
